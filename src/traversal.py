@@ -39,7 +39,7 @@ def _bfs_level(
         if depth >= max_depth:
             continue
         for neighbor in graph.neighbors(node):
-            next_frontier.append(neighbor)
+            next_frontier.append(neighbor) # noqa: PERF402
     if next_frontier:
         _bfs_level(
             graph, next_frontier, depth + 1, max_depth, visited, result

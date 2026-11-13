@@ -1,8 +1,7 @@
 """Тесты BFS-обхода с рекурсией."""
 
 from graph import DependencyGraph
-from traversal import bfs_recursive
-from traversal import reverse_dependencies
+from traversal import bfs_recursive, reverse_dependencies
 
 
 def _simple_graph():

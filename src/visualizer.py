@@ -38,9 +38,11 @@ def save_svg(graph: DependencyGraph, output: Path) -> None:
     encoded = _encode_puml(puml_text)
     url = PLANTUML_SERVER + encoded
     try:
-        with urllib.request.urlopen(
-            url, timeout=HTTP_TIMEOUT_SEC
-        ) as response:
+        req = urllib.request.Request(
+            url,
+            headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
+        )
+        with urllib.request.urlopen(req, timeout=10) as response:
             svg = response.read()
     except OSError as exc:
         raise RepositoryError(
